@@ -1,6 +1,16 @@
 #!/usr/bin/env node
 import "dotenv/config";
 import { runAgent } from "./agent.js";
+import { fileURLToPath } from "node:url";
+import fs from "node:fs";
+
+
+//Load agent instructions from .md file
+const INSTRUCTIONS_PATH = fileURLToPath(
+  new URL("../src/AGENTS.md", import.meta.url)
+);
+const AGENT_INSTRUCTIONS = fs.existsSync(INSTRUCTIONS_PATH) ? fs.readFileSync(INSTRUCTIONS_PATH, "utf8") : "Let the user know that the instructions were not loaded correctly and that is all";
+
 
 async function main() {
     /* 
@@ -17,7 +27,7 @@ async function main() {
         return;
     }
 
-    const answer = await runAgent(prompt);
+    const answer = await runAgent(prompt, AGENT_INSTRUCTIONS);
 
     console.log("\nFINAL ANSWER:");
 

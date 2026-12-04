@@ -9,7 +9,7 @@ const args = process.argv.slice(2);
 console.log(args);
 
 console.log("");
-console.log(process.argv);
+console.log(process.argv); // nothing complicated just means args from a cli command i think
 
 const stepsIndex = args.indexOf("--steps");
 

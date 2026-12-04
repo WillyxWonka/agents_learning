@@ -1,25 +1,19 @@
 import OpenAI from "openai";
+import "dotenv/config";
 
 import { tools } from "./tools/definitions.js";
 import { executeTool } from "./tools/dispatcher.js";
 
 import { config } from "dotenv";
-import { fileURLToPath } from "node:url";
 import { saveHistory, getHistoryPath } from "./tools/chatHistory.js";
 import fs from "node:fs";
 import path from "node:path";
-
+import { fileURLToPath } from "node:url";
 
 // Load .env from the agent's own project directory
 config({
     path: fileURLToPath(new URL("../.env", import.meta.url))
 });
-
-//Load agent instructions from .md file
-const INSTRUCTIONS_PATH = fileURLToPath(
-  new URL("../src/AGENTS.md", import.meta.url)
-);
-const AGENT_INSTRUCTIONS = fs.existsSync(INSTRUCTIONS_PATH) ? fs.readFileSync(INSTRUCTIONS_PATH, "utf8") : "Let the user know that the instructions were not loaded correctly and that is all";
 
 const client = new OpenAI();
 
@@ -32,7 +26,7 @@ The model performs another token-based inference and generates either a tool req
 The tool executes outside the model, its result is added to the context, and the model gets another chance 
 to decide what to do next.
 */
-export async function runAgent( goal: string , steps?: number ) {
+export async function runAgent( goal: string , AGENT_INSTRUCTIONS: string ,steps?: number ) {
 
     steps = steps ?? MAX_STEPS;
     

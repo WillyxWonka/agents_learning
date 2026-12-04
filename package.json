@@ -6,6 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tsx src/index.ts",
+    "devGo": "tsx src/indexGo.ts",
     "devtest": "tsx src/test.ts",
     "typecheck": "tsc --noEmit",
     "build": "tsc"
@@ -26,6 +27,8 @@
   },
   "bin": {
     "tweakedBot": "./dist/index.js",
-    "tweakedBot-ask": "./dist/test.js"
+    "tweakedBot-ask": "./dist/test.js",
+    "tweakedBotGo": "./dist/indexGo.js"
+
   }
 }
